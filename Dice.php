@@ -10,7 +10,7 @@ class Dice {
     /**
      * Rolls the dice.
      * 
-     * @param int $modifier A value to add/subtract from the roll (e.g., from a potion).
+     * @param int $modifier A value to add/subtract from the roll.
      * @param bool $advantage If true, roll twice and take the higher number.
      * @return array Contains the 'base' roll, the 'modifier', and the 'total'.
      */
