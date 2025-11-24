@@ -1,0 +1,154 @@
+:root {
+    --bg-color: #2c3e50;
+    --board-bg: #ecf0f1;
+    --tile-border: #bdc3c7;
+    --primary-color: #3498db;
+    --danger-color: #e74c3c;
+    --success-color: #27ae60;
+    --text-color: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* --- THE BOARD --- */
+.board-section {
+    flex: 2;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr); /* 10 Columns */
+    grid-template-rows: repeat(10, 60px);   /* 10 Rows */
+    border: 5px solid #34495e;
+    background-color: var(--board-bg);
+}
+
+.tile {
+    border: 1px solid var(--tile-border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    background: #fff;
+}
+
+/* Checkerboard pattern for visual clarity */
+.tile:nth-child(odd) { background-color: #f7f9f9; }
+.tile:nth-child(even) { background-color: #eef2f3; }
+
+.tile-number {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.7em;
+    color: #95a5a6;
+}
+
+/* Special Tiles */
+.tile.danger {
+    background-color: rgba(231, 76, 60, 0.2) !important;
+    border: 2px solid var(--danger-color);
+}
+
+.tile.buff {
+    background-color: rgba(39, 174, 96, 0.2) !important;
+    border: 2px solid var(--success-color);
+}
+
+.marker {
+    font-size: 0.8em;
+    text-align: center;
+    line-height: 1;
+}
+
+/* Player Token */
+.player-token {
+    font-size: 1.8em;
+    z-index: 10;
+    animation: bounce 0.5s infinite alternate;
+}
+
+.active-player {
+    background-color: #f1c40f !important; /* Highlight current tile */
+    border: 2px solid #f39c12;
+}
+
+/* --- HUD & CONTROLS --- */
+.hud-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 300px;
+}
+
+.panel {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.status-panel h2 { margin-top: 0; color: var(--primary-color); }
+.status-panel p { margin: 5px 0; }
+
+.btn-roll {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-roll:hover { background-color: #2980b9; }
+
+.log-panel {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 200px;
+    font-size: 0.9em;
+}
+
+.log-panel ul { padding-left: 20px; margin: 0; }
+.log-panel li { margin-bottom: 5px; border-bottom: 1px solid #eee; padding-bottom: 2px; }
+
+.inventory-panel ul { list-style: none; padding: 0; }
+.inventory-panel li { background: #fff; padding: 5px; margin-bottom: 5px; border: 1px solid #ddd; }
+
+/* Animations */
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-container { flex-direction: column-reverse; }
+    .board { grid-template-rows: repeat(10, 40px); }
+    .tile { font-size: 0.7em; }
+    .player-token { font-size: 1.2em; }
+}
